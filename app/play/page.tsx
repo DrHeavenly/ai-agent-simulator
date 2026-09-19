@@ -1,6 +1,8 @@
 "use client";
 
 import GameProvider from "@/components/GameProvider";
+import Reveal from "@/components/Reveal";
+import Toasts from "@/components/Toasts";
 import Hud from "@/components/Hud";
 import DispatchConsole from "@/components/DispatchConsole";
 import FleetPanel from "@/components/FleetPanel";
@@ -11,9 +13,9 @@ import { MeshGatewayPanel, HostsPanel, ChartersPanel, JobsPanel, RelicsPanel, Sc
 import BenchmarksPanel from "@/components/BenchmarksPanel";
 import StatsPanel from "@/components/StatsPanel";
 
-/* The game: HUD, dispatch log, fleet, upgrades, three resets, frontier,
-   mesh gateway + hosts + charters + jobs + relics + schism, benchmarks,
-   stats. One scrolling console, hairline-separated. */
+/* the game: status board, terminal, fleet, upgrades, three resets,
+   frontier, mesh, benchmarks, stats. sections reveal once on scroll;
+   benchmark toasts slide in. */
 
 export default function PlayPage() {
   return (
@@ -23,21 +25,22 @@ export default function PlayPage() {
           <Hud />
         </header>
         <DispatchConsole />
-        <FleetPanel />
-        <LabUpgradesPanel />
-        <ClusterPanel />
-        <TrainPanel />
-        <EmergencePanel />
-        <FrontierPanel />
-        <MeshGatewayPanel />
-        <HostsPanel />
-        <ChartersPanel />
-        <JobsPanel />
-        <RelicsPanel />
-        <SchismPanel />
-        <BenchmarksPanel />
-        <StatsPanel />
+        <Reveal><FleetPanel /></Reveal>
+        <Reveal><LabUpgradesPanel /></Reveal>
+        <Reveal><ClusterPanel /></Reveal>
+        <Reveal><TrainPanel /></Reveal>
+        <Reveal><EmergencePanel /></Reveal>
+        <Reveal><FrontierPanel /></Reveal>
+        <Reveal><MeshGatewayPanel /></Reveal>
+        <Reveal><HostsPanel /></Reveal>
+        <Reveal><ChartersPanel /></Reveal>
+        <Reveal><JobsPanel /></Reveal>
+        <Reveal><RelicsPanel /></Reveal>
+        <Reveal><SchismPanel /></Reveal>
+        <Reveal><BenchmarksPanel /></Reveal>
+        <Reveal><StatsPanel /></Reveal>
       </main>
+      <Toasts />
     </GameProvider>
   );
 }

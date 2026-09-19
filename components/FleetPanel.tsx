@@ -1,6 +1,6 @@
 "use client";
 
-import { useGame, useGameVersion, mutate } from "@/lib/game/store";
+import { useGame, useSlowVersion, mutate } from "@/lib/game/store";
 import { TIERS } from "@/lib/game/config.generated";
 import { buyAgent, agentCost, agentCostN, agentMaxAffordable } from "@/lib/game/economy";
 import { agentMult } from "@/lib/game/multipliers";
@@ -8,16 +8,15 @@ import { fmtRevenue } from "@/lib/game/format";
 import { AgentDevice } from "@/components/art/Devices";
 import { sfxBuy } from "@/lib/game/audio";
 
-/* The hiring console: six agent rows, hairline-separated, updating in place.
-   Rows unlock as the previous agent is hired. */
+/* hiring console: six rows. unlocks as you go. */
 
 export default function FleetPanel() {
   const s = useGame();
-  useGameVersion();
+  useSlowVersion();
   const visible = TIERS.map((_, i) => i === 0 || s.fleet[i - 1].purchased >= 1);
   return (
     <section id="fleet" className="mt-10 scroll-mt-20">
-      <h2 className="eyebrow">Lab · Fleet</h2>
+      <h2 className="eyebrow">fleet</h2>
       <hr className="rule-accent mb-1" />
       <ul>
         {TIERS.map((t, i) => {
@@ -37,7 +36,7 @@ export default function FleetPanel() {
                   </p>
                   <p className="mt-0.5 truncate font-mono text-xs text-faint">{t.desc}</p>
                   <p className="mt-0.5 font-mono text-[0.6875rem] tabular-nums text-ghost">
-                    {fmtRevenue(agentMult(s, i))}/s each · {toMilestone} to ×2 · {fmtRevenue(cost1)} each
+                    {fmtRevenue(agentMult(s, i))}/s each, {toMilestone} to x2, {fmtRevenue(cost1)} each
                   </p>
                 </div>
                 <div className="flex shrink-0 gap-1.5">
@@ -49,7 +48,7 @@ export default function FleetPanel() {
                   <button type="button" disabled={max <= 0}
                     onClick={() => { mutate((x) => { buyAgent(x, i, "max"); }); sfxBuy(); }}
                     className="border border-rule px-2.5 py-1.5 font-mono text-xs text-body transition-colors hover:border-accent hover:text-accent disabled:opacity-35">
-                    Max{max > 0 ? ` ${max}` : ""} · {fmtRevenue(agentCostN(s, i, rec.purchased, Math.max(0, max)))}
+                    max{max > 0 ? ` ${max}` : ""} {fmtRevenue(agentCostN(s, i, rec.purchased, Math.max(0, max)))}
                   </button>
                 </div>
               </div>

@@ -1,18 +1,17 @@
 "use client";
 
-import { useGame, useGameVersion } from "@/lib/game/store";
+import { useGame, useSlowVersion } from "@/lib/game/store";
 import { revenuePerSecond, dispatchPower } from "@/lib/game/economy";
 import { inferencePerSecond } from "@/lib/game/economy";
 import { fmtRevenue, fmtInference } from "@/lib/game/format";
 import { nextRoadmap } from "@/lib/game/roadmap";
 import { setWorld, useWorld } from "@/lib/preferences";
 
-/* The status board: big phosphor figures, roadmap directive, world switch.
-   Mono throughout — tabular numerals. */
+/* status board. */
 
 export default function Hud() {
   const s = useGame();
-  useGameVersion();
+  useSlowVersion();
   const world = useWorld();
   const goal = nextRoadmap(s);
   return (
@@ -31,7 +30,7 @@ export default function Hud() {
       )}
       {goal && (
         <p className="mx-auto mt-4 max-w-md border-y border-rule py-2 font-mono text-xs text-faint">
-          <span className="text-signal">&gt; NEXT:</span> <span className="text-body">{goal.text}</span> <span className="text-ghost">// {goal.hint}</span>
+          <span className="text-signal">&gt;</span> <span className="text-body">{goal.text}</span> <span className="text-ghost">// {goal.hint}</span>
         </p>
       )}
       <div className="mt-3 flex items-center justify-center gap-2 font-mono text-xs">

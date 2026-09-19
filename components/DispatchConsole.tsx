@@ -5,15 +5,15 @@ import { dispatch, dispatchPower } from "@/lib/game/economy";
 import { fmtRevenue } from "@/lib/game/format";
 import { sfxDispatch } from "@/lib/game/audio";
 
-/* The dispatch terminal: scrolling log lines + a chunky RUN key. */
+/* dispatch terminal. */
 
 const CHATTER = [
-  "runner[04] ack — 14 tickets closed",
+  "runner[04] closed 14 tickets",
   "copywriter[02] pushed replies for the whole queue",
   "coder[07] shipped tooling nobody specced, everybody uses",
   "researcher[01] found the technique in a footnote",
   "manager[03] hired 3 researchers before lunch",
-  "swarm[+] replicated — count unknown",
+  "swarm[+] replicated, count unknown",
 ];
 
 export default function DispatchConsole() {

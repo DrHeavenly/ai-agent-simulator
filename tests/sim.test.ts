@@ -194,7 +194,7 @@ describe("roadmap + format", () => {
   it("roadmap advances monotonically", () => {
     const s = freshState();
     resetAutoTimer();
-    expect(nextRoadmap(s)?.text).toContain("Runner");
+    expect(nextRoadmap(s)?.text).toContain("runner");
     s.fleet[0].purchased = 1;
     expect(nextRoadmap(s)).not.toBe(null);
   });

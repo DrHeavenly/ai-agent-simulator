@@ -1,6 +1,6 @@
 "use client";
 
-import { useGame, useGameVersion, mutate } from "@/lib/game/store";
+import { useGame, useSlowVersion, mutate } from "@/lib/game/store";
 import { HOSTS, CHARTERS, RELICS } from "@/lib/game/config.generated";
 import { canOpenMesh, doOpenMesh, meshUnlockSeen } from "@/lib/game/resets";
 import {
@@ -16,27 +16,26 @@ import { sfxBuy, sfxBenchmark, sfxEpoch } from "@/lib/game/audio";
 
 export function MeshGatewayPanel() {
   const s = useGame();
-  useGameVersion();
+  useSlowVersion();
   if (s.mesh.open) return null;
   const seen = s.mesh.seen || meshUnlockSeen(s);
   return (
     <section id="mesh-gateway" className="mt-10 scroll-mt-20">
-      <h2 className="eyebrow">Mesh · Gateway</h2>
+      <h2 className="eyebrow">mesh_gateway</h2>
       <hr className="rule-accent mb-1" />
       <div className="plate p-6 text-center sm:p-8">
-        <p className="font-mono text-lg font-bold text-ink">Publish your weights</p>
+        <p className="font-mono text-lg font-bold text-ink">put your weights out there</p>
         <p className="mx-auto mt-2 max-w-md font-mono text-xs leading-relaxed text-muted">
-          A decentralized mesh of machines will serve your model while you sleep.
-          Nothing resets. Both worlds run from then on.
+          machines all over serve your model while you sleep. nothing resets, both sides keep running
         </p>
         <p className="mt-3 font-mono text-xs tabular-nums text-muted">
-          {seen ? "The mesh is listening — open it." : `Needs ${fmtRevenue(dec("1e1000"))} revenue this run`}
+          {seen ? "mesh is listening, open it" : `needs ${fmtRevenue(dec("1e1000"))} this run`}
         </p>
         <p className="mt-4">
           <button type="button" disabled={!seen && !canOpenMesh(s)}
             onClick={() => { mutate((x) => { if (!x.mesh.seen) x.mesh.seen = true; doOpenMesh(x); }); sfxBenchmark(); }}
             className="border border-rule-strong px-6 py-2.5 font-mono text-sm font-semibold text-ink hover:border-accent hover:text-accent disabled:opacity-35">
-            OPEN THE MESH
+            open it
           </button>
         </p>
       </div>
@@ -46,12 +45,12 @@ export function MeshGatewayPanel() {
 
 export function HostsPanel() {
   const s = useGame();
-  useGameVersion();
+  useSlowVersion();
   if (!s.mesh.open) return null;
   return (
     <section id="hosts" className="mt-10 scroll-mt-20">
       <div className="mb-1 flex items-baseline justify-between gap-4">
-        <h2 className="eyebrow">Mesh · Hosts</h2>
+        <h2 className="eyebrow">hosts</h2>
         <span className="font-mono text-[0.6875rem] tabular-nums text-ghost">
           epoch {fmt(epochInterval(s))}s · next burst {fmtInference(epochRewardPreview(s))}
         </span>
@@ -59,13 +58,13 @@ export function HostsPanel() {
       <hr className="rule-accent mb-1" />
       <div className="row flex items-center gap-4 py-3 pl-4 pr-1 sm:pl-5">
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs text-body">Stake revenue → {fmtRevenue(s.revenue)} available</p>
-          <p className="font-mono text-[0.6875rem] tabular-nums text-ghost">one-way · never reset · trust {fmt(trustMult(s))}</p>
+          <p className="font-mono text-xs text-body">stake it, {fmtRevenue(s.revenue)} on hand</p>
+          <p className="font-mono text-[0.6875rem] tabular-nums text-ghost">one way, never resets, trust {fmt(trustMult(s))}</p>
         </div>
         <button type="button" disabled={s.revenue.lte(0)}
           onClick={() => { mutate((x) => { stakeRevenue(x); }); sfxBuy(); }}
           className="shrink-0 border border-rule px-2.5 py-1.5 font-mono text-xs text-body hover:border-accent hover:text-accent disabled:opacity-35">
-          STAKE ALL
+          stake all
         </button>
       </div>
       <ul>
@@ -108,11 +107,11 @@ export function HostsPanel() {
 
 export function ChartersPanel() {
   const s = useGame();
-  useGameVersion();
+  useSlowVersion();
   if (!s.mesh.open) return null;
   return (
     <section id="charters" className="mt-10 scroll-mt-20">
-      <h2 className="eyebrow">Mesh · Charters</h2>
+      <h2 className="eyebrow">charters</h2>
       <hr className="rule-accent mb-1" />
       <ul>
         {CHARTERS.map((c) => {
@@ -143,17 +142,17 @@ export function ChartersPanel() {
 
 export function JobsPanel() {
   const s = useGame();
-  useGameVersion();
+  useSlowVersion();
   if (!s.mesh.open) return null;
   return (
     <section id="jobs" className="mt-10 scroll-mt-20">
       <div className="mb-1 flex items-baseline justify-between gap-4">
-        <h2 className="eyebrow">Mesh · Job queue — serve, don't click</h2>
+        <h2 className="eyebrow">job_queue</h2>
         <span className="font-mono text-[0.6875rem] tabular-nums text-ghost">{s.mesh.jobs.length}/8 pending</span>
       </div>
       <hr className="rule-accent mb-1" />
       {s.mesh.jobs.length === 0 ? (
-        <p className="border-y border-rule py-4 font-sans text-sm text-faint">No jobs pending. The mesh hums.</p>
+        <p className="border-y border-rule py-4 font-mono text-xs text-faint">nothing pending, mesh hums</p>
       ) : (
         <div className="flex flex-wrap gap-2 border-y border-rule py-4">
           {s.mesh.jobs.map((j) => (
@@ -171,11 +170,11 @@ export function JobsPanel() {
 
 export function RelicsPanel() {
   const s = useGame();
-  useGameVersion();
+  useSlowVersion();
   if (!s.mesh.open) return null;
   return (
     <section id="relics" className="mt-10 scroll-mt-20">
-      <h2 className="eyebrow">Mesh · Relic vault</h2>
+      <h2 className="eyebrow">vault</h2>
       <hr className="rule-accent mb-1" />
       <ul>
         {RELICS.map((r) => {
@@ -186,7 +185,7 @@ export function RelicsPanel() {
                 <RelicDevice relic={r.device} size={38} className={`shrink-0 ${owned ? "opacity-90" : "opacity-25"}`} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-mono text-sm font-semibold text-ink">{owned ? r.name : "· · ·"}</p>
-                  <p className="mt-0.5 truncate font-mono text-xs italic text-faint">{owned ? r.flavor : "Undiscovered — epochs may pay history."}</p>
+                  <p className="mt-0.5 truncate font-mono text-xs italic text-faint">{owned ? r.flavor : "not found yet, epochs pay history sometimes"}</p>
                 </div>
                 {owned && <span className="shrink-0 font-mono text-xs tabular-nums text-faint">×{r.mult}</span>}
               </div>
@@ -200,19 +199,18 @@ export function RelicsPanel() {
 
 export function SchismPanel() {
   const s = useGame();
-  useGameVersion();
+  useSlowVersion();
   if (!s.mesh.open) return null;
   const ready = canSchism(s);
   const pair = currentSchismPair(s);
   const req = schismRequirement(s);
   return (
     <section id="schism" className="mt-10 scroll-mt-20">
-      <h2 className="eyebrow">Mesh · Schism — {s.mesh.schisms} so far</h2>
+      <h2 className="eyebrow">schism [{s.mesh.schisms}]</h2>
       <hr className="rule-accent mb-1" />
       <div className="plate p-6 text-center sm:p-8">
         <p className="font-mono text-xs leading-relaxed text-muted">
-          Reset Hosts + Charters. Keep Staked, relics, trust, and every doctrine.
-          The choice IS the reward.
+          hosts + charters go. staked, relics, trust, doctrines stay. the pick is the point
         </p>
         <p className="mt-2 font-mono text-xs tabular-nums text-muted">
           Needs {fmtInference(req)} lifetime ({fmtInference(s.mesh.lifetimeInference)})
@@ -228,7 +226,7 @@ export function SchismPanel() {
           ))}
         </div>
         {s.mesh.doctrines.length > 0 && (
-          <p className="mt-3 font-mono text-xs text-faint">Doctrines: {s.mesh.doctrines.join(" · ")}</p>
+          <p className="mt-3 font-mono text-xs text-faint">// has: {s.mesh.doctrines.join(", ")}</p>
         )}
       </div>
     </section>

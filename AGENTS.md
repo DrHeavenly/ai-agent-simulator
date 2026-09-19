@@ -56,7 +56,19 @@ never a behavior source unless a doc says so. Save-key rule: `id` fields in
 ## Skills
 
 Every skill is a plain file at `.agents/skills/<name>/SKILL.md` — mirrored at
-`.claude/skills` for agent parity. The repo's own skill: `handoff`.
+`.claude/skills` for agent parity. The repo's own skills: `handoff`
+(session handoff in `temp/HANDOFF.md`), `internet-writer` (the voice for
+every player-facing string — see below).
+
+## Voice
+
+Player-facing copy follows `.agents/skills/internet-writer/SKILL.md`: the
+console talks like the night-shift operator who runs it. Lowercase-first,
+plain sentences, no full stops on terminal lines, specifics over hype, one
+thought per line, stop when it's said. Check every string against
+`writer/references/tells.md` in the custom-skills folder — no negative
+parallelism, no announcements, no sign-offs, no dash-joined clauses, no
+coined labels. Numbers and mechanics stay exact; only the words change.
 
 ## Where things live
 

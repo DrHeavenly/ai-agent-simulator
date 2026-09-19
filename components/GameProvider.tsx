@@ -17,7 +17,7 @@ export default function GameProvider({ children }: { children: React.ReactNode }
   if (!ready) {
     return (
       <div className="mx-auto max-w-3xl px-5 py-20 text-center sm:px-6">
-        <p className="eyebrow">Booting the lab</p>
+        <p className="eyebrow">booting</p>
       </div>
     );
   }
