@@ -24,8 +24,8 @@ export function MeshGatewayPanel() {
       <h2 className="eyebrow">Mesh · Gateway</h2>
       <hr className="rule-accent mb-1" />
       <div className="plate p-6 text-center sm:p-8">
-        <p className="font-serif text-xl text-ink">Publish your weights</p>
-        <p className="mx-auto mt-2 max-w-md font-sans text-sm leading-relaxed text-muted">
+        <p className="font-mono text-lg font-bold text-ink">Publish your weights</p>
+        <p className="mx-auto mt-2 max-w-md font-mono text-xs leading-relaxed text-muted">
           A decentralized mesh of machines will serve your model while you sleep.
           Nothing resets. Both worlds run from then on.
         </p>
@@ -59,7 +59,7 @@ export function HostsPanel() {
       <hr className="rule-accent mb-1" />
       <div className="row flex items-center gap-4 py-3 pl-4 pr-1 sm:pl-5">
         <div className="min-w-0 flex-1">
-          <p className="font-sans text-sm text-body">Stake revenue → {fmtRevenue(s.revenue)} available</p>
+          <p className="font-mono text-xs text-body">Stake revenue → {fmtRevenue(s.revenue)} available</p>
           <p className="font-mono text-[0.6875rem] tabular-nums text-ghost">one-way · never reset · trust {fmt(trustMult(s))}</p>
         </div>
         <button type="button" disabled={s.revenue.lte(0)}
@@ -80,10 +80,10 @@ export function HostsPanel() {
             <li key={h.id}>
               <div className="row flex items-center gap-4 py-4 pl-4 pr-1 sm:pl-5">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-serif text-base text-ink">
+                  <p className="truncate font-mono text-sm font-semibold text-ink">
                     {h.name} <span className="font-mono text-xs tabular-nums text-faint">×{rec.purchased}</span>
                   </p>
-                  <p className="mt-0.5 truncate font-sans text-xs text-faint">{h.desc}</p>
+                  <p className="mt-0.5 truncate font-mono text-xs text-faint">{h.desc}</p>
                   <p className="mt-0.5 font-mono text-[0.6875rem] tabular-nums text-ghost">
                     {!gate ? `needs ${fmtInference(h.lifetimeTokensGate ?? 0)} lifetime` : `${h.currency === "token" ? "◈" : "$"} ${fmt(cost1)} each`}
                   </p>
@@ -124,8 +124,8 @@ export function ChartersPanel() {
             <li key={c.id}>
               <div className="row flex items-center gap-4 py-4 pl-4 pr-1 sm:pl-5">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-serif text-base text-ink">{c.name} {owned && <span className="font-mono text-xs text-faint">· passed</span>}</p>
-                  <p className="mt-0.5 truncate font-sans text-xs text-faint">{c.desc}</p>
+                  <p className="truncate font-mono text-sm font-semibold text-ink">{c.name} {owned && <span className="font-mono text-xs text-faint">· passed</span>}</p>
+                  <p className="mt-0.5 truncate font-mono text-xs text-faint">{c.desc}</p>
                 </div>
                 <button type="button" disabled={owned || !afford}
                   onClick={() => { mutate((x) => { buyCharter(x, c.id); }); sfxBuy(); }}
@@ -185,8 +185,8 @@ export function RelicsPanel() {
               <div className="row flex items-center gap-4 py-4 pl-4 pr-1 sm:pl-5">
                 <RelicDevice relic={r.device} size={38} className={`shrink-0 ${owned ? "opacity-90" : "opacity-25"}`} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-serif text-base text-ink">{owned ? r.name : "· · ·"}</p>
-                  <p className="mt-0.5 truncate font-sans text-xs italic text-faint">{owned ? r.flavor : "Undiscovered — epochs may pay history."}</p>
+                  <p className="truncate font-mono text-sm font-semibold text-ink">{owned ? r.name : "· · ·"}</p>
+                  <p className="mt-0.5 truncate font-mono text-xs italic text-faint">{owned ? r.flavor : "Undiscovered — epochs may pay history."}</p>
                 </div>
                 {owned && <span className="shrink-0 font-mono text-xs tabular-nums text-faint">×{r.mult}</span>}
               </div>
@@ -210,7 +210,7 @@ export function SchismPanel() {
       <h2 className="eyebrow">Mesh · Schism — {s.mesh.schisms} so far</h2>
       <hr className="rule-accent mb-1" />
       <div className="plate p-6 text-center sm:p-8">
-        <p className="font-sans text-sm leading-relaxed text-muted">
+        <p className="font-mono text-xs leading-relaxed text-muted">
           Reset Hosts + Charters. Keep Staked, relics, trust, and every doctrine.
           The choice IS the reward.
         </p>
@@ -222,8 +222,8 @@ export function SchismPanel() {
             <button key={d.id} type="button" disabled={!ready}
               onClick={() => { mutate((x) => { doSchism(x, d.id); }); sfxBenchmark(); }}
               className="border border-rule px-4 py-2 text-left transition-colors hover:border-accent disabled:opacity-35">
-              <span className="block font-sans text-sm font-semibold text-ink">{d.name}</span>
-              <span className="block font-sans text-xs text-faint">{d.desc}</span>
+              <span className="block font-mono text-xs font-semibold text-ink">{d.name}</span>
+              <span className="block font-mono text-xs text-faint">{d.desc}</span>
             </button>
           ))}
         </div>

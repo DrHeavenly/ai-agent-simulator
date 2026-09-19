@@ -19,7 +19,7 @@ export default function FrontierPanel() {
         <h2 className="eyebrow">Lab · Frontier rack</h2>
         <hr className="rule-accent mb-1" />
         <div className="plate p-6 text-center sm:p-8">
-          <p className="font-serif text-xl text-ink">The breakthroughs are theoretical</p>
+          <p className="font-mono text-lg font-bold text-ink">The breakthroughs are theoretical</p>
           <p className="mt-2 font-mono text-xs tabular-nums text-muted">
             Needs 100 sparks (have {s.emergence.sparks}) + 3 emergences (have {s.emergences})
           </p>
@@ -57,11 +57,11 @@ export default function FrontierPanel() {
               <div className="row flex items-center gap-4 py-4 pl-4 pr-1 sm:pl-5">
                 <FrontierDevice model={m.device} size={40} className="shrink-0 opacity-80" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-serif text-base text-ink">
+                  <p className="truncate font-mono text-sm font-semibold text-ink">
                     {m.name} <span className="font-mono text-xs text-faint">v{m.version}</span>
                     {racked && <span className="font-mono text-xs text-accent"> · running</span>}
                   </p>
-                  <p className="mt-0.5 font-sans text-xs leading-relaxed text-faint">{m.desc}</p>
+                  <p className="mt-0.5 font-mono text-xs leading-relaxed text-faint">{m.desc}</p>
                   {m.id === "hermes" && owned && (
                     <p className="mt-0.5 font-mono text-[0.6875rem] tabular-nums text-ghost">
                       {racked ? "ACTIVE" : "preview"} — ×{hermesSpeedFactor(s)} speed

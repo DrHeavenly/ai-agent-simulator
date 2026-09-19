@@ -23,8 +23,8 @@ export default function BenchmarksPanel() {
             <li key={b.id}>
               <div className={`row flex items-center gap-4 py-3 pl-4 pr-1 sm:pl-5 ${got ? "" : "opacity-50"}`}>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-serif text-sm text-ink">{got ? b.name : "· · ·"}</p>
-                  <p className="truncate font-sans text-xs text-faint">{got ? b.desc : "Locked"}</p>
+                  <p className="truncate font-mono text-xs text-ink">{got ? b.name : "· · ·"}</p>
+                  <p className="truncate font-mono text-xs text-faint">{got ? b.desc : "Locked"}</p>
                 </div>
               </div>
             </li>

@@ -21,10 +21,10 @@ export default function LabUpgradesPanel() {
             <li key={u.id}>
               <div className="row flex items-center gap-4 py-4 pl-4 pr-1 sm:pl-5">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-serif text-base text-ink">
+                  <p className="truncate font-mono text-sm font-semibold text-ink">
                     {u.name} {owned && <span className="font-mono text-xs text-faint">· owned</span>}
                   </p>
-                  <p className="mt-0.5 truncate font-sans text-xs text-faint">{u.desc}</p>
+                  <p className="mt-0.5 truncate font-mono text-xs text-faint">{u.desc}</p>
                 </div>
                 <button type="button" disabled={owned || !afford}
                   onClick={() => { mutate((x) => { buyLabUpgrade(x, u.id); }); sfxBuy(); }}

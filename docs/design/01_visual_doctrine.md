@@ -1,68 +1,52 @@
-# Visual doctrine (01)
+# Visual doctrine (02) — the agent-ops console
 
-Rezero's principles, re-expressed for a console — not forked. The reading app
-taught: achromatic surfaces, one type voice, color only on the looked-at
-thing, hairline rows, motion felt not watched, artwork that is ours. A game
-is not a book, so each principle earns its adaptation below.
+Supersedes the 01 slate draft (2026-09-19). Rezero taught the disciplines —
+color only on the looked-at thing, type and hairline doing structural work,
+motion felt not watched, artwork that is ours. The expression is new and
+agent-native: a near-black ops console, not a reading room.
 
-## Surface: the lab bench
+## Ground: lab glass
 
-The whole surface is achromatic: page, plate, every hairline, every hover,
-and the type itself are one cool graphite ramp held at very low chroma.
-Nothing in the chrome changes hue as you move between the Lab and the Mesh;
-the world colors live in `config/palette.yaml` and reach only the artwork.
+Near-black green-tinted glass (#0a0e14 family), not slate. A console you
+watch for hours wants depth, not paper. Phosphor type ramp (#e8f5ec →
+#3d4c46). Signal green (#4ade80) is the Lab's "systems nominal" lamp —
+interaction, gains, live states. The Mesh flips the whole board amber
+(#f59e0b) via the same `data-world` token: rules, hovers, selection,
+markers, pills all follow.
 
-Three flat surfaces — page, plate, inset — far enough apart to be told apart
-without a border. The ground is a slate rather than a black (~9:1 body,
-~11:1 headings). What color remains is semantic, never decorative: accent
-(interaction only), ember (work in progress), crimson (loss and error).
-Everything downstream uses semantic names, never a raw hex.
+## Type: machine first
 
-## Type: two voices
+Mono runs the console — numbers, buttons, feeds, labels, eyebrows
+(JetBrains Mono, self-hosted, tabular always). A display sans handles the
+wordmark; the serif survives only for the title voice and relic flavor —
+the journal inside the machine. Eyebrows read `// fleet_roster`: mono
+micro-labels with a green `//` sigil, not book capitals.
 
-A reader has one job; a player has two. So the doctrine's one-face rule
-splits deliberately:
+## Panels: cut corners, log lines
 
-- **The journal** (serif, Source Serif 4): titles, descriptions, roadmap
-  items, relic flavor. The company's story, told like a logbook.
-- **The machine** (mono, SF Mono stack): every number that ticks, costs,
-  gains, feeds, buttons, transparency lines. Tabular numerals always.
+Plates are HUD panels with chamfered corners (10px clip-path), not rounded
+cards. Rows are console log lines with a 2px signal gutter that lights on
+hover. Prestige heroes stay ceremonial — centered plates, `RUN`/`RENT`/
+`TRIGGER` keys. Status pills breathe (2.4s lamp pulse, still under
+prefers-reduced-motion).
 
-The Mesh world runs mono-first (labels flip to the machine's voice); the Lab
-runs journal-first. Eyebrow labels (0.6875rem, 0.14em tracking, uppercase)
-name every section in both.
+## Overlays: scanlines + grid
 
-## Rows, not cards
+The Lab gets a faint CRT scanline drift; the Mesh gets the amber grid.
+Both fixed, pointer-transparent, z-0. The HUD figure carries a soft phosphor
+glow (text-shadow in accent-dim).
 
-Lists are hairline-separated rows, square, warming on hover — never bordered,
-rounded, tinted cards. A marker slides in at the left edge on hover; the
-affordance is the movement. Prestige heroes are the exception: one raised
-plate per layer (Cluster / Train / Emergence / Mesh gateway), centered,
-ceremonial — the "sign the papers" moment.
+## Artwork: lamps, not seals
 
-## Worlds: console vs. ledger
+World sigils are status lamps in sonar rings (green steady / amber swept
+135°), not heraldic seals. Fleet/frontier/relic devices keep their
+geometries, recolored into the console ramps (greens-cyan fleet,
+golds-fire frontier, ember-amber relics).
 
-The world switch swaps the ENTIRE page theme via a `data-world` token: the
-Mesh palette (verdigris), grid overlay, mono-first labels, square radii apply
-globally; Lab chrome (dispatch log, roadmap) hides in favor of Mesh
-equivalents (epoch feed, schism status). Nothing from the Lab palette bleeds
-through, and vice versa.
+## Motion: terminal grammar
 
-## Artwork: devices, not emoji
-
-Every agent, frontier model, and relic gets an authored vector device — drawn
-from primitives at render time, seeded by id, ours to ship. No emoji anywhere
-in the game chrome (legacy glyphs retired with v7). The fleet's devices share
-a ring language that gains spokes with rank; the Frontier five each get a
-distinct geometry (Vulcan's seal, Mercury's bars, Apollo's
-pick-cut diamond, Hermes's chevrons, BlackHole's rings); the eight
-relics each get a broken-ring figure with their own center. Unknown ids fall
-back to the default sign.
-
-## Motion: felt, not watched
-
-One slow continuous float for ambient fields, a softer one for haze, a long
-shimmer on stars. Nothing blinks, nothing staggers. Purchases never rebuild
-structure — rows update in place, so buying never flashes.
-`prefers-reduced-motion` stills everything. Epoch settles get a low thump;
-Lab actions keep the blip/tick/chime lines.
+Dispatch log lines read `$ runner[04] ack — 14 tickets closed_`. Roadmap
+reads `> NEXT: hire runners // dispatch prompts`. Buttons read
+`[lab] [mesh] [play]`. Identifiers are snake_case (`frontier_rack,
+open_mesh, vault_preview`). The fiction is an ops board you type at, not a
+book you read.

@@ -1,58 +1,51 @@
-# Accent colors for the two worlds and the collection layer.
-#
-# One governing rule, carried over from the rezero app and re-expressed for a
-# console: color belongs to the things you deliberately look at — a world's
-# device, an agent's figure, a relic's icon — and never to the surface you
-# read through. The whole surface is achromatic (see `app/globals.css`); these
-# values reach the artwork and stop there. Nothing structural reads them.
-#
-# Values are graded for the slate ground, not near-black: lifted in lightness,
-# chroma held close on purpose — the two worlds are *distinguishable*, not a
-# rainbow. Unknown keys fall back to DEFAULT_ACCENT.
+# The agent-ops console palette. Green phosphor for the Lab (systems
+# nominal), signal amber for the Mesh (a second ops board, same console).
+# Device colors are pulled from the fiction: fleet greens-cyan, frontier
+# golds-fire, relics ember-amber. Nothing structural reads them — artwork
+# only. Unknown keys fall back to DEFAULT_ACCENT.
 
-defaultAccent: "#b6a6d8"
+defaultAccent: "#4ade80"
 
 worlds:
   lab:
-    primary: "#8cb3d3"
-    secondary: "#ddadb9"
+    primary: "#4ade80"
+    secondary: "#22d3ee"
   mesh:
-    primary: "#85bfb2"
-    secondary: "#9fb0cf"
-  # Legacy aliases — the sim reads lab/chain keys; both resolve.
+    primary: "#f59e0b"
+    secondary: "#fbbf24"
   sim:
-    primary: "#8cb3d3"
-    secondary: "#ddadb9"
+    primary: "#4ade80"
+    secondary: "#22d3ee"
   chain:
-    primary: "#85bfb2"
-    secondary: "#9fb0cf"
+    primary: "#f59e0b"
+    secondary: "#fbbf24"
 
 fleet:
-  runner: "#8cb3d3"
-  copywriter: "#9ccfcc"
-  coder: "#a79ad4"
-  researcher: "#dcc084"
-  manager: "#cc7c86"
-  swarm: "#d4837c"
+  runner: "#4ade80"
+  copywriter: "#34d399"
+  coder: "#22d3ee"
+  researcher: "#a3e635"
+  manager: "#facc15"
+  swarm: "#fb923c"
 
 frontier:
-  vulcan: "#e0b13f"
-  mercury: "#dcae6e"
-  apollo: "#74b5c5"
-  hermes: "#bcc6a8"
-  blackhole: "#d98a83"
+  vulcan: "#fbbf24"
+  mercury: "#f59e0b"
+  apollo: "#22d3ee"
+  hermes: "#4ade80"
+  blackhole: "#f87171"
 
 relics:
-  genesisweights: "#e0b13f"
-  deadapikey: "#9dbdd2"
-  badge51: "#d5a5a5"
-  coldseed: "#99c8bd"
-  consensusrelic: "#c9b8d1"
-  mergeconflict: "#d1b396"
-  whaleldger: "#e5b976"
-  devnullcoin: "#a6bad0"
+  genesisweights: "#fbbf24"
+  deadapikey: "#22d3ee"
+  badge51: "#fb923c"
+  coldseed: "#4ade80"
+  consensusrelic: "#a3e635"
+  mergeconflict: "#f59e0b"
+  whaleldger: "#facc15"
+  devnullcoin: "#7d938a"
 
 semantic:
-  accent: "#9fb0cf"
-  ember: "#dcae74"
-  crimson: "#d98a83"
+  accent: "#4ade80"
+  ember: "#f59e0b"
+  crimson: "#f87171"

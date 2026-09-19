@@ -32,10 +32,10 @@ export default function FleetPanel() {
               <div className="row flex items-center gap-4 py-4 pl-4 pr-1 sm:pl-5">
                 <AgentDevice agent={t.device} size={40} className="shrink-0 opacity-80" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-serif text-base text-ink">
+                  <p className="truncate font-mono text-sm font-semibold text-ink">
                     {t.name} <span className="font-mono text-xs tabular-nums text-faint">×{rec.purchased}</span>
                   </p>
-                  <p className="mt-0.5 truncate font-sans text-xs text-faint">{t.desc}</p>
+                  <p className="mt-0.5 truncate font-mono text-xs text-faint">{t.desc}</p>
                   <p className="mt-0.5 font-mono text-[0.6875rem] tabular-nums text-ghost">
                     {fmtRevenue(agentMult(s, i))}/s each · {toMilestone} to ×2 · {fmtRevenue(cost1)} each
                   </p>

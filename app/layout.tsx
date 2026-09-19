@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { Source_Serif_4 } from "next/font/google";
+import { Source_Serif_4, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WipeLegacyData from "@/components/WipeLegacyData";
 
-/* One face does prose, headings, labels, and interface — the rezero rule,
-   carried over whole. A low-contrast text serif survives a dark ground where
-   a high-contrast face's hairlines thin out and glitter; it also holds at
-   11px in tracked capitals, the label voice. `next/font` self-hosts it at
-   build time: no runtime request, no shape-shift between machines. */
+/* Two voices, agent-console order: mono runs the console (numbers, buttons,
+   feeds, labels); the serif survives for the title voice and relic flavor —
+   the journal inside the machine. Both self-hosted: no runtime request. */
 
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
@@ -18,10 +16,16 @@ const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "AI Agent Simulator",
-    template: "%s · AI Agent Simulator",
+    template: "%s \u00b7 AI Agent Simulator",
   },
   description:
     "You run an AI startup: hire the fleet, rent the GPUs, open the mesh. Fully client-side.",
@@ -29,12 +33,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sourceSerif.variable} suppressHydrationWarning>
+    <html lang="en" className={`${sourceSerif.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Player preferences (world, sound) are decided before first paint
-            or the theme flashes. Bare inline script in the head: next/script
-            queues past first paint, which is exactly the flash this prevents.
-            Kept in sync with lib/preferences.ts. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -42,11 +42,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="flex min-h-dvh flex-col bg-paper font-sans text-body antialiased">
+      <body className="flex min-h-dvh flex-col bg-paper font-mono text-body antialiased">
         <WipeLegacyData />
         <a
           href="#content"
-          className="sr-only bg-inverse px-4 py-2 font-sans text-sm font-semibold text-inverse-ink focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50"
+          className="sr-only bg-inverse px-4 py-2 font-mono text-sm font-semibold text-inverse-ink focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50"
         >
           Skip to content
         </a>
