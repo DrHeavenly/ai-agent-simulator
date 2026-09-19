@@ -13,6 +13,14 @@ export function clusterGain(s: GameState): Decimal {
   return Decimal.max(1, raw.div(dim).floor());
 }
 
+/** revenue needed this run for the next +1 compute (at current cycle
+    earnings). gain is floored, so treat as ≥. */
+export function clusterNextCost(s: GameState): Decimal {
+  const g = clusterGain(s);
+  const dim = new Decimal(1).plus(s.compute.cycleEarned.div(150)).sqrt();
+  return new Decimal(CLUSTER.unlockRevenue).times(g.plus(1).times(dim).pow(1 / CLUSTER.gainExp));
+}
+
 export function doCluster(s: GameState): boolean {
   const gain = clusterGain(s);
   if (gain.lte(0)) return false;

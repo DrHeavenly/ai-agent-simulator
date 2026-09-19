@@ -6,6 +6,7 @@ import {
   clusterGain, doCluster, canTrain, doTrain, trainRequirement,
   canEmerge, doEmergence, emergenceSparks, buyClusterShop, buyResearch,
   capabilityPairForLevel,
+  clusterNextCost,
 } from "@/lib/game/resets";
 import { fmt, fmtRevenue } from "@/lib/game/format";
 import { sfxBuy, sfxBenchmark } from "@/lib/game/audio";
@@ -34,7 +35,7 @@ export function ClusterPanel() {
     <div id="cluster" className="scroll-mt-20">
     <Hero eyebrow="lab // cluster" title="sell the company, rent the gpus">
       <p className="font-mono text-xs tabular-nums text-muted">
-        gain now +{fmt(gain)} compute, holds {fmt(s.compute.points)}, cycle {fmt(s.compute.cycleEarned)}
+        gain now +{fmt(gain)} compute · holds {fmt(s.compute.points)} · cycle {fmt(s.compute.cycleEarned)} · next +1 at {fmtRevenue(clusterNextCost(s))}
       </p>
       <p>
         <button type="button" disabled={!ready}

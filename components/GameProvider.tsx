@@ -21,6 +21,14 @@ export default function GameProvider({ children }: { children: React.ReactNode }
       </div>
     );
   }
-  void offlineSecs;
-  return <>{children}</>;
+  return (
+    <>
+      {offlineSecs >= 10 && (
+        <p className="mx-auto max-w-3xl px-5 pt-6 font-mono text-xs text-faint sm:px-6">
+          // back after {Math.floor(offlineSecs / 60)}m away, caught up capped
+        </p>
+      )}
+      {children}
+    </>
+  );
 }

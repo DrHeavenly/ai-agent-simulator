@@ -111,11 +111,4 @@ li:last-child > .row { border-bottom: 1px solid var(--rule); }
   .pill::before { animation: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
-/* toast entrance: 220ms rise, holds, fades via removal. */
-.toast-in { animation: toast-in 220ms cubic-bezier(.22,1,.36,1) both; }
-@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-/* buttons: 120ms press dip, instant feedback. */
-button:active:not(:disabled) { transform: translateY(1px); transition: transform 120ms ease; }
-/* rows: reveal on scroll, 300ms once. */
-.reveal { opacity: 0; transform: translateY(6px); }
-.reveal.is-in { opacity: 1; transform: none; transition: opacity 300ms ease, transform 300ms ease; }
+/* benchmark toasts live inline in the benchmarks panel, no popups. */

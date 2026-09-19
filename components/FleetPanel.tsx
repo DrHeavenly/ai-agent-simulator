@@ -36,7 +36,7 @@ export default function FleetPanel() {
                   </p>
                   <p className="mt-0.5 truncate font-mono text-xs text-faint">{t.desc}</p>
                   <p className="mt-0.5 font-mono text-[0.6875rem] tabular-nums text-ghost">
-                    {fmtRevenue(agentMult(s, i))}/s each, {toMilestone} to x2, {fmtRevenue(cost1)} each
+                    1 unit {fmtRevenue(agentMult(s, i))}/s · {toMilestone} more → x2 · cost x{["1.16","1.20","1.24","1.27","1.30","1.33"][i]}/buy · {fmtRevenue(cost1)} each{rec.purchased >= 130 ? " · WALL" : ""}
                   </p>
                 </div>
                 <div className="flex shrink-0 gap-1.5">
@@ -48,7 +48,7 @@ export default function FleetPanel() {
                   <button type="button" disabled={max <= 0}
                     onClick={() => { mutate((x) => { buyAgent(x, i, "max"); }); sfxBuy(); }}
                     className="border border-rule px-2.5 py-1.5 font-mono text-xs text-body transition-colors hover:border-accent hover:text-accent disabled:opacity-35">
-                    max{max > 0 ? ` ${max}` : ""} {fmtRevenue(agentCostN(s, i, rec.purchased, Math.max(0, max)))}
+                    max {max > 0 ? `${max} for ` : ""}{fmtRevenue(agentCostN(s, i, rec.purchased, Math.max(0, max)))}
                   </button>
                 </div>
               </div>

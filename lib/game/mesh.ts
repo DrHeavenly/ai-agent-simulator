@@ -23,6 +23,14 @@ export function hostGateMet(s: GameState, i: number): boolean {
   return gate == null || s.mesh.lifetimeInference.gte(gate);
 }
 
+/** per-unit output line for the transparency row: tier 0 serves inference,
+    upper tiers feed the host below at the cascade rate. */
+export function hostOutputLine(s: GameState, i: number): string {
+  void s;
+  if (i === 0) return "1 unit serves inference";
+  return "1 unit feeds below";
+}
+
 export function hostCost(s: GameState, i: number, purchased: number): Decimal {
   const v = HOSTS[i];
   return new Decimal(v.baseCost).times(new Decimal(v.costMult).pow(purchased)).times(hostCostReductionMult(s));

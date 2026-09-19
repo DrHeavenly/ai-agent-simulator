@@ -7,6 +7,7 @@ import {
   buyHost, hostCost, hostCostN, hostMaxAffordable, hostGateMet,
   buyCharter, charterCost, charterGateMet, epochInterval, epochRewardPreview,
   serveJob, stakeRevenue, canSchism, doSchism, currentSchismPair, schismRequirement,
+  hostOutputLine,
 } from "@/lib/game/mesh";
 import { trustMult } from "@/lib/game/multipliers";
 import { fmtRevenue, fmtInference, fmt } from "@/lib/game/format";
@@ -82,7 +83,7 @@ export function HostsPanel() {
                   <p className="truncate font-mono text-sm font-semibold text-ink">
                     {h.name} <span className="font-mono text-xs tabular-nums text-faint">×{rec.purchased}</span>
                   </p>
-                  <p className="mt-0.5 truncate font-mono text-xs text-faint">{h.desc}</p>
+                  <p className="mt-0.5 truncate font-mono text-xs text-faint">{h.desc} · {hostOutputLine(s, i)}</p>
                   <p className="mt-0.5 font-mono text-[0.6875rem] tabular-nums text-ghost">
                     {!gate ? `needs ${fmtInference(h.lifetimeTokensGate ?? 0)} lifetime` : `${h.currency === "token" ? "◈" : "$"} ${fmt(cost1)} each`}
                   </p>

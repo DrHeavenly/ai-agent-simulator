@@ -1,8 +1,6 @@
 "use client";
 
 import GameProvider from "@/components/GameProvider";
-import Reveal from "@/components/Reveal";
-import Toasts from "@/components/Toasts";
 import Hud from "@/components/Hud";
 import DispatchConsole from "@/components/DispatchConsole";
 import FleetPanel from "@/components/FleetPanel";
@@ -14,8 +12,7 @@ import BenchmarksPanel from "@/components/BenchmarksPanel";
 import StatsPanel from "@/components/StatsPanel";
 
 /* the game: status board, terminal, fleet, upgrades, three resets,
-   frontier, mesh, benchmarks, stats. sections reveal once on scroll;
-   benchmark toasts slide in. */
+   frontier, mesh, benchmarks, stats. one scrolling console. */
 
 export default function PlayPage() {
   return (
@@ -25,22 +22,21 @@ export default function PlayPage() {
           <Hud />
         </header>
         <DispatchConsole />
-        <Reveal><FleetPanel /></Reveal>
-        <Reveal><LabUpgradesPanel /></Reveal>
-        <Reveal><ClusterPanel /></Reveal>
-        <Reveal><TrainPanel /></Reveal>
-        <Reveal><EmergencePanel /></Reveal>
-        <Reveal><FrontierPanel /></Reveal>
-        <Reveal><MeshGatewayPanel /></Reveal>
-        <Reveal><HostsPanel /></Reveal>
-        <Reveal><ChartersPanel /></Reveal>
-        <Reveal><JobsPanel /></Reveal>
-        <Reveal><RelicsPanel /></Reveal>
-        <Reveal><SchismPanel /></Reveal>
-        <Reveal><BenchmarksPanel /></Reveal>
-        <Reveal><StatsPanel /></Reveal>
+        <FleetPanel />
+        <LabUpgradesPanel />
+        <ClusterPanel />
+        <TrainPanel />
+        <EmergencePanel />
+        <FrontierPanel />
+        <MeshGatewayPanel />
+        <HostsPanel />
+        <ChartersPanel />
+        <JobsPanel />
+        <RelicsPanel />
+        <SchismPanel />
+        <BenchmarksPanel />
+        <StatsPanel />
       </main>
-      <Toasts />
     </GameProvider>
   );
 }
