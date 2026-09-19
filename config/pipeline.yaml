@@ -1,0 +1,23 @@
+# Central control surface for the game loop. Scripts and lib/ should read this
+# file (via the generated `lib/game/config.generated.ts` — run `npm run sync`)
+# rather than hard-coding any of the values below.
+#
+# Validated at load by `scripts/sync-config.mjs`: every section below is
+# required, numeric keys have ranges, enum keys have fixed values — a bad
+# value is an exit naming the key. `npm run check` reports the result; add a
+# new key to the schema once it settles.
+
+save:
+  key: "ai_agent_sim_v2"
+  version: 1 # v2 lineage (2026-09-19): former user data wiped — old ai_agent_sim_v1 saves are NOT migrated
+  autosaveMs: 10000
+
+loop:
+  tickRate: 10 # sim ticks per second
+  offlineCapSecs: 28800 # 8h of offline catch-up; Fork/blocks settle bounded (notes.md)
+
+audio:
+  masterGain: 0.16 # fixed low default; mute cuts instantly
+  clickFreq: 520
+  buyFreq: 1500
+  chimeFreq: 880

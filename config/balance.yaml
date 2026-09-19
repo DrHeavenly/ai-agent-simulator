@@ -1,0 +1,389 @@
+# Every balance number the game reads. Generated into typed TS by
+# `npm run sync` (`lib/game/config.generated.ts` — never edit by hand).
+#
+# v8 theme redesign (2026-09-19): every layer re-expressed as the AI-startup
+# fantasy AND rebalanced — legacy v7 numbers were measured far too fast.
+# Lineage: legacy CONFIG in archive/legacy-vanilla/game.js (save v7).
+# Save-key rule: `id` fields are save keys and NEVER rename (tiers, upgrades,
+# cluster shop, emergence shop, frontier, hosts, charters, relics, doctrines).
+# Display names/descs/costs/curves are free to change.
+
+click:
+  base: 1
+  shareBase: 0.005
+
+cascade:
+  rate: 0.04
+
+milestone:
+  per: 25
+  mult: 2
+
+costScaling:
+  softStart: 130
+  factor: 1.012
+  exp: 1.5
+
+tiers:
+  - id: chatbot
+    name: Runner
+    desc: Triages support tickets for pennies
+    baseCost: 10
+    costMult: 1.16
+    device: runner
+  - id: copywriter
+    name: Copywriter
+    desc: Drafts the Runners replies
+    baseCost: 750
+    costMult: 1.20
+    device: copywriter
+  - id: coder
+    name: Coder
+    desc: Ships the Copywriters tooling
+    baseCost: 60000
+    costMult: 1.24
+    device: coder
+  - id: researcher
+    name: Researcher
+    desc: Finds the Coders techniques
+    baseCost: 4000000
+    costMult: 1.27
+    device: researcher
+  - id: manager
+    name: Manager
+    desc: Recruits Researchers
+    baseCost: 400000000
+    costMult: 1.30
+    device: manager
+  - id: swarm
+    name: Swarm
+    desc: Self-replicating Managers
+    baseCost: 40000000000
+    costMult: 1.33
+    device: swarm
+
+upgrades:
+  - id: gpu1
+    name: Consumer GPUs
+    desc: All agents x2 — the first rig in the garage
+    cost: 5000
+    mult: { all: 2 }
+  - id: prompt
+    name: Prompt Library
+    desc: Dispatching x10 and +1.5% of revenue/sec per dispatch
+    cost: 20000
+    mult: { click: 10, clickRate: 0.015 }
+  - id: gpu2
+    name: Datacenter Racks
+    desc: All agents x3 — you signed a lease
+    cost: 6000000
+    mult: { all: 3 }
+  - id: api
+    name: API Reselling
+    desc: Runners x5 — clients pay per call now
+    cost: 80000000
+    mult: { tier0: 5 }
+  - id: gpu3
+    name: Custom Silicon
+    desc: All agents x4 — your own tapeout
+    cost: 10000000000
+    mult: { all: 4 }
+  - id: viral
+    name: Viral Demo
+    desc: Dispatches earn +3% of revenue/sec
+    cost: 500000000000
+    mult: { clickRate: 0.03 }
+  - id: gpu4
+    name: Orbital Compute
+    desc: All agents x6 — latency is a place now
+    cost: 20000000000000
+    mult: { all: 6 }
+
+cluster:
+  unlockRevenue: 2.5e15
+  gainExp: 0.38
+  bonusPerPoint: 0.30
+  shop:
+    - id: auto1
+      name: Autobuy Runner-Coder
+      desc: Auto-hires tiers 1-3 each second
+      cost: 12
+    - id: auto2
+      name: Autobuy whole fleet
+      desc: Auto-hires every tier each second
+      cost: 60
+    - id: boost
+      name: Overclock
+      desc: All agents x5
+      cost: 150
+    - id: autoup
+      name: Autobuy upgrades
+      desc: Lab upgrades purchase themselves
+      cost: 400
+    - id: start
+      name: Seed Funding
+      desc: Start runs with $1e6
+      cost: 1000
+
+train:
+  unlockBestGain: 25
+  reqMult: 14
+  reqCurve: 1.7
+  bonusPerLevel: 6
+  capabilities:
+    - pair: v1
+      a: { id: deepReasoning, name: Deep Reasoning, desc: Cluster gain +25% }
+      b: { id: wideContext, name: Wide Context, desc: Fleet costs -15% }
+    - pair: v2
+      a: { id: toolformer, name: Toolformer, desc: Dispatch value x3 }
+      b: { id: distillation, name: Distillation, desc: Milestone mult 2 to 2.5 }
+    - pair: v3
+      a: { id: sparseMoe, name: Sparse MoE, desc: Cluster bonus +10pp }
+      b: { id: rlhf, name: RLHF Polish, desc: Benchmark bonus +1pp each }
+
+emergence:
+  unlockModelLevel: 8
+  shop:
+    - id: permauto
+      name: Institutional Memory
+      desc: Cluster shop hires become permanent
+      cost: 1
+    - id: achpower
+      name: Benchmark Fame
+      desc: Benchmark bonus 2% to 5% each
+      cost: 2
+    - id: headstart
+      name: Warm Boot
+      desc: Start every train cycle with 100 compute
+      cost: 3
+    - id: modelboost
+      name: Scaling Laws
+      desc: Version bonus x6 to x9
+      cost: 5
+    - id: timewarp
+      name: Inference Speedup
+      desc: All revenue x3 per Emergence (stacks)
+      cost: 8
+
+achievementBonus: 0.02
+
+frontier:
+  unlockSparks: 100
+  unlockEmergences: 3
+  slots: 3
+  ensembles:
+    - ids: [vulcan, hermes]
+      name: Lights-out lab
+      mult: 2
+    - ids: [mercury, apollo]
+      name: Money pipeline
+      mult: 2
+  list:
+    - id: vulcan
+      name: Vulcan
+      version: "1.0"
+      cost: 40
+      device: vulcan
+      desc: TOTAL automation of the pre-Mesh game: auto-dispatch 5/sec, autobuy fleet + Lab upgrades + cluster shop, auto-clusters on record runs, auto-trains versions.
+    - id: mercury
+      name: Mercury
+      version: "3-Gold"
+      cost: 40
+      device: mercury
+      desc: ALL revenue ^1.05 then x1e6
+    - id: apollo
+      name: Apollo
+      version: "8-Fast"
+      cost: 60
+      device: apollo
+      desc: Inference gain x25
+    - id: hermes
+      name: Hermes
+      version: "11-Superfast"
+      cost: 150
+      device: hermes
+      desc: Simulation speed x(4-2^emergences), capped at x1024 - production, cascades, autobuyers, and Inference accrual all inherit it.
+    - id: blackhole
+      name: BlackHole
+      version: "0.0"
+      cost: 250
+      device: blackhole
+      desc: ALL income, revenue AND Inference, raised ^0.5 (sqrt) while racked. Required to progress past the Mesh final stage.
+
+mesh:
+  unlockRevenue: "1e1000"
+
+blockchain:
+  nodeRunnerTokenRate: 0.03333333333333333
+  validatorCascadeRate: 0.04
+  validators:
+    - id: noderunner
+      name: Home Server
+      desc: A fan in a closet serves your weights
+      baseCost: "1e995"
+      costMult: 1.14
+      currency: wcash
+      device: homeserver
+    - id: staking
+      name: Staking Pool
+      desc: Pooled Staked serving together
+      baseCost: "1e998"
+      costMult: 1.17
+      currency: wcash
+      device: stakingpool
+    - id: mining
+      name: Mining Farm
+      desc: Racks that never sleep
+      baseCost: 100
+      costMult: 1.2
+      currency: token
+      lifetimeTokensGate: 500
+      device: miningfarm
+    - id: dao
+      name: DAO Council
+      desc: Governed capacity, voted in
+      baseCost: 100000
+      costMult: 1.23
+      currency: token
+      lifetimeTokensGate: 50000
+      device: daocouncil
+    - id: whale
+      name: Hyperscaler
+      desc: A region goes quiet and serves you
+      baseCost: 100000000
+      costMult: 1.26
+      currency: token
+      lifetimeTokensGate: 5000000
+      device: hyperscaler
+  contracts:
+    - id: validatorBoost
+      name: Bare Metal Collective
+      desc: All Hosts x3 — operators unionize behind you
+      cost: 50
+      lifetimeTokensGate: 100
+      mult: { allValidators: 3 }
+    - id: gasOptimizer
+      name: Fee Reform
+      desc: Host costs -30%
+      cost: 800
+      lifetimeTokensGate: 2000
+      mult: { costReduction: 0.3 }
+    - id: sharding
+      name: Sharding
+      desc: All Hosts x10
+      cost: 5000
+      lifetimeTokensGate: 10000
+      mult: { allValidators: 10 }
+    - id: bridgeProtocol
+      name: Open Weights
+      desc: Revenue x1e3 — the Mesh pays the Lab back
+      cost: 2000
+      lifetimeTokensGate: 5000
+      mult: { cashCross: 1000 }
+    - id: liquidityMining
+      name: Inference Subsidy
+      desc: Inference x1e3
+      cost: 20000
+      lifetimeTokensGate: 50000
+      mult: { tokenAll: 1000 }
+    - id: genesisBlock
+      name: Genesis Epoch
+      desc: Inference x10
+      cost: 100000
+      lifetimeTokensGate: 250000
+      mult: { tokenAll: 10 }
+  blockBaseInterval: 20
+  blockMinInterval: 2
+  blockShrinkPerLog10: 3
+  epochPity: 24
+  artifactDropChance: 0.08333333333333333
+  artifacts:
+    - id: genesisShard
+      name: Genesis Weights
+      flavor: Checkpoint zero, still warm.
+      type: token
+      mult: 1.5
+      device: genesisweights
+    - id: deadWalletKey
+      name: Dead API Key
+      flavor: Revoked everywhere. Worth everything.
+      type: token
+      mult: 2
+      device: deadapikey
+    - id: badge51
+      name: 51pct Badge
+      flavor: A majority of one.
+      type: token
+      mult: 1.75
+      device: badge51
+    - id: coldSeed
+      name: Cold Storage Seed
+      flavor: Twelve words, zero trust.
+      type: wcash
+      mult: 2
+      device: coldseed
+    - id: consensusRelic
+      name: Consensus Relic
+      flavor: Everyone agreed, once.
+      type: token
+      mult: 2.5
+      device: consensusrelic
+    - id: forkBit
+      name: Merge Conflict
+      flavor: A single diff that split the Mesh.
+      type: wcash
+      mult: 1.5
+      device: mergeconflict
+    - id: whaleLedger
+      name: Whale Ledger
+      flavor: One address, most of the supply.
+      type: token
+      mult: 3
+      device: whaleldger
+    - id: nullCoin
+      name: /dev/null Coin
+      flavor: Routed to nowhere, on purpose.
+      type: wcash
+      mult: 2.5
+      device: devnullcoin
+  forkMilestones: ["1e4", "1e7", "1e11", "1e16", "1e22", "1e29", "1e37"]
+  forkRulePairs:
+    - - id: pos
+        name: Open Weights
+        desc: Host costs -66pct (3x cheaper)
+        mult: { costReduction: 0.66 }
+      - id: pow
+        name: Closed Lab
+        desc: Epochs settle 2x faster
+        mult: { blockSpeed: 2 }
+    - - id: megawhale
+        name: Megahost
+        desc: All Hosts x2
+        mult: { allValidators: 2 }
+      - id: retailRush
+        name: Retail Rush
+        desc: Inference x2
+        mult: { tokenAll: 2 }
+    - - id: lucky
+        name: Lucky Epoch
+        desc: Relic odds x2
+        mult: { artifactChance: 2 }
+      - id: steady
+        name: Steady Mesh
+        desc: Epoch payout x2
+        mult: { blockReward: 2 }
+    - - id: archivist
+        name: Archivist
+        desc: Charter costs -40pct
+        mult: { contractCostReduction: 0.4 }
+      - id: prospector
+        name: Prospector
+        desc: Revenue x1e6 (the Mesh pays back)
+        mult: { cashCross: 1000000 }
+  mempoolCap: 8
+  mempoolGenSecs: 20
+  mempoolBurstSecs: 60
+  priorityChance: 0.1
+  priorityMult: 3
+  trustPerLog10: 0.05
+  trustCap: 3

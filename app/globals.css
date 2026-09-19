@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif:
+    var(--font-source-serif), Charter, "Iowan Old Style", "Palatino Linotype",
+    Georgia, "Times New Roman", ui-serif, serif;
+  --font-sans: var(--font-serif);
+  --font-mono:
+    "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-ghost: var(--ghost);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-ember: var(--ember);
+  --color-ember-dim: var(--ember-dim);
+  --color-crimson: var(--crimson);
+  --color-world: var(--world);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-inverse: var(--inverse);
+  --color-inverse-ink: var(--inverse-ink);
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #22262e;
+  --raised: #2a2f38;
+  --sunken: #1b1f26;
+  --ink: #dde1e8;
+  --body: #c3c9d3;
+  --muted: #a6aeba;
+  --faint: #969eac;
+  --ghost: #787f8d;
+  --accent: #9fb0cf;
+  --accent-dim: rgba(159, 176, 207, 0.16);
+  --ember: #dcae74;
+  --ember-dim: rgba(220, 174, 116, 0.16);
+  --crimson: #d98a83;
+  --world: #8cb3d3;
+  --world-dim: rgba(140, 179, 211, 0.16);
+  --rule: rgba(200, 210, 226, 0.13);
+  --rule-strong: rgba(200, 210, 226, 0.26);
+  --hover: rgba(200, 210, 226, 0.05);
+  --selection: rgba(140, 160, 195, 0.32);
+  --inverse: #eef1f7;
+  --inverse-ink: #22262e;
+}
+
+:root {
+  --header-h: 3.25rem;
+}
+
+:root[data-world="mesh"] {
+  --world: #85bfb2;
+  --world-dim: rgba(133, 191, 178, 0.16);
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--paper);
+  color: var(--body);
+}
+
+:root[data-world="mesh"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(133, 191, 178, 0.04) 0, rgba(133, 191, 178, 0.04) 1px, transparent 1px, transparent 32px),
+    repeating-linear-gradient(90deg, rgba(133, 191, 178, 0.04) 0, rgba(133, 191, 178, 0.04) 1px, transparent 1px, transparent 32px);
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+body > header {
+  position: sticky;
+  z-index: 40;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.tap {
+  padding-block: 0.6rem;
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.rule-accent {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    var(--rule-strong),
+    var(--rule) 30%,
+    transparent
+  );
+}
+
+.row {
+  position: relative;
+  border-top: 1px solid var(--rule);
+  transition:
+    background-color 200ms ease,
+    padding-left 200ms ease;
+}
+
+li:last-child > .row {
+  border-bottom: 1px solid var(--rule);
+}
+
+.row:hover {
+  background-color: var(--hover);
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--rule-strong);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.row:hover::before,
+.row:focus-visible::before {
+  opacity: 0.85;
+}
+
+.plate {
+  position: relative;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+:root[data-world="mesh"] .plate,
+:root[data-world="mesh"] .row {
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
