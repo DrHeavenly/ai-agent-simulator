@@ -184,7 +184,10 @@ frontier:
       version: "1.0"
       cost: 40
       device: vulcan
-      desc: TOTAL automation of the pre-Mesh game: auto-dispatch 5/sec, autobuy fleet + Lab upgrades + cluster shop, auto-clusters on record runs, auto-trains versions.
+      desc: >-
+        TOTAL automation of the pre-Mesh game: auto-dispatch 5/sec, autobuy
+        fleet + Lab upgrades + cluster shop, auto-clusters on record runs,
+        auto-trains versions.
     - id: mercury
       name: Mercury
       version: "3-Gold"
@@ -202,7 +205,9 @@ frontier:
       version: "11-Superfast"
       cost: 150
       device: hermes
-      desc: Simulation speed x(4-2^emergences), capped at x1024 - production, cascades, autobuyers, and Inference accrual all inherit it.
+      desc: >-
+        Simulation speed x(4·2^emergences), capped at x1024 — production,
+        cascades, autobuyers, and Inference accrual all inherit it.
     - id: blackhole
       name: BlackHole
       version: "0.0"

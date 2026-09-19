@@ -24,7 +24,7 @@ function get(text, key) {
   return found;
 }
 
-function main() {
+async function main() {
   const pipe = fs.readFileSync(path.join(REPO_ROOT, "config", "pipeline.yaml"), "utf-8");
   const bal = fs.readFileSync(path.join(REPO_ROOT, "config", "balance.yaml"), "utf-8");
   const pal = fs.readFileSync(path.join(REPO_ROOT, "config", "palette.yaml"), "utf-8");
@@ -64,26 +64,8 @@ function main() {
   }
   console.log("config check OK (v8 theme)");
   if (CHECK_ONLY) return;
-  const out =
-    "// GENERATED - never edit by hand.\n" +
-    'export const SAVE_KEY = "ai_agent_sim_v2" as const;\n' +
-    "export const SAVE_VERSION = 1 as const;\n" +
-    "export const TICK_RATE = 10 as const;\n" +
-    "export const AUTOSAVE_MS = 10000 as const;\n" +
-    "export const MASTER_GAIN = 0.16 as const;\n" +
-    'export const MESH_UNLOCK_REVENUE = "1e1000" as const;\n' +
-    "export const FRONTIER_SLOTS = 3 as const;\n" +
-    "export const FRONTIER_UNLOCK_SPARKS = 100 as const;\n" +
-    "export const FRONTIER_UNLOCK_EMERGENCES = 3 as const;\n" +
-    "export const EPOCH_PITY = 24 as const;\n" +
-    "export const JOB_CAP = 8 as const;\n" +
-    "export const JOB_GEN_SECS = 20 as const;\n" +
-    "export const JOB_BURST_SECS = 60 as const;\n" +
-    "export const TRUST_CAP = 3 as const;\n";
-  const outPath = path.join(REPO_ROOT, "lib", "game", "config.generated.ts");
-  fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, out);
-  console.log("wrote lib/game/config.generated.ts");
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, [path.join(REPO_ROOT, "scripts", "codegen.mjs")], { stdio: "inherit" });
 }
 
 main();
