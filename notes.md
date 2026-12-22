@@ -12,9 +12,8 @@ explicitly if a paid one is being proposed.
 
 ## Stack decisions (2026-09-19)
 
-- **Next.js 16 (App Router) + TypeScript strict + Tailwind v4** — the rezero
-  app's stack, carried over whole: `package.json`, `tsconfig.json`,
-  `next.config.ts`, `postcss.config.mjs` all mirror it. One face does prose,
+- **Next.js 16 (App Router) + TypeScript strict + Tailwind v4** — one
+  typed stack end to end. One face does prose,
   headings, labels, and interface (self-hosted by `next/font`, no runtime
   request).
 - **Sim stays framework-free.** `lib/game/` is pure TypeScript with no React

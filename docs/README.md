@@ -6,12 +6,12 @@ map of what is here and what each thing is for.
 
 | Path | What |
 |---|---|
-| `game/01_economy.md` | the cash-world sim rules — tiers, cascade, costs, milestones |
-| `game/02_prestige.md` | Compute / Models / Singularity keeps-and-resets |
-| `game/03_agi_agents.md` | shard sink + equip strategy |
-| `game/04_tokenize.md` | the gateway (not a wipe) |
-| `game/05_blockchain.md` | the chain world — validators, contracts, blocks, artifacts, fork, mempool |
-| `game/06_goals_achievements.md` | monotonic checklist + achievements |
+| `game/01_economy.md` | the Lab sim rules — tiers, cascade, costs, milestones |
+| `game/02_prestige.md` | Cluster / Train / Emergence keeps-and-resets |
+| `game/03_frontier.md` | spark sink + rack strategy |
+| `game/04_mesh_gateway.md` | the gateway (not a wipe) |
+| `game/05_mesh.md` | the Mesh — hosts, charters, epochs, relics, schism, job queue |
+| `game/06_roadmap.md` | monotonic roadmap + benchmarks |
 | `game/07_audio.md` | WebAudio synth lines |
 | `design/01_visual_doctrine.md` | the visual doctrine — palette, type, motion, worlds |
 | `agent-memory/MEMORY.md` | index of owner rulings and lessons |

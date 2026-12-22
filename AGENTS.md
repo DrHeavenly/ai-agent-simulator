@@ -30,12 +30,11 @@ never a behavior source unless a doc says so. Save-key rule: `id` fields in
 ## Required reading (in order)
 
 1. `CONTEXT.md` — the vocabulary; use its terms.
-2. `plan.md` — what this rebuild is for and what is decided vs. open.
-3. `spec.md` — the pacing and economy limits (normative where marked).
-4. `notes.md` — architecture, cost, and theme decisions.
-5. `docs/design/01_visual_doctrine.md` — the visual doctrine.
-6. `docs/agent-memory/MEMORY.md` — owner rulings and lessons, one file per fact.
-7. `docs/game/` — the per-system rules the implementation executes.
+2. `spec.md` — the pacing and economy limits (normative where marked).
+3. `notes.md` — architecture, cost, and theme decisions.
+4. `docs/design/01_visual_doctrine.md` — the visual doctrine.
+5. `docs/agent-memory/MEMORY.md` — owner rulings and lessons, one file per fact.
+6. `docs/game/` — the per-system rules the implementation executes.
 
 ## Standing rulings
 
@@ -56,25 +55,20 @@ never a behavior source unless a doc says so. Save-key rule: `id` fields in
 ## Skills
 
 Every skill is a plain file at `.agents/skills/<name>/SKILL.md` — mirrored at
-`.claude/skills` for agent parity. The repo's own skills: `handoff`
-(session handoff in `temp/HANDOFF.md`), `internet-writer` (the voice for
-every player-facing string — see below).
+`.claude/skills` for agent parity. The repo's own skill is
+`handoff` (session handoff in `temp/HANDOFF.md`).
 
 ## Voice
 
-Player-facing copy follows `.agents/skills/internet-writer/SKILL.md`: the
-console talks like the night-shift operator who runs it. Lowercase-first,
+The console talks like the night-shift operator who runs it: lowercase-first,
 plain sentences, no full stops on terminal lines, specifics over hype, one
-thought per line, stop when it's said. Check every string against
-`writer/references/tells.md` in the custom-skills folder — no negative
-parallelism, no announcements, no sign-offs, no dash-joined clauses, no
-coined labels. Numbers and mechanics stay exact; only the words change.
+thought per line. Numbers and mechanics stay exact; only the words change.
 
 ## Where things live
 
 | Path | What |
 |---|---|
-| `CONTEXT.md`, `plan.md`, `spec.md`, `notes.md` | vocabulary; rebuild plan; pacing limits; cost/theme decisions |
+| `CONTEXT.md`, `spec.md`, `notes.md` | vocabulary; pacing limits; cost/theme decisions |
 | `docs/game/` | per-system rules (lab, resets, frontier, mesh, roadmap, audio) |
 | `docs/design/` | visual doctrine (console, not forked) |
 | `docs/agent-memory/` | owner rulings and lessons |
@@ -87,7 +81,6 @@ coined labels. Numbers and mechanics stay exact; only the words change.
 | `tests/` | vitest — `npm test` |
 | `output/` | generated artifacts (gitignored) |
 | `experiments/` | prototypes, never shipped |
-| `checklist/` | open work only |
 | `archive/legacy-vanilla/` | retired vanilla build (record, not rules) |
 
 ## Working here
